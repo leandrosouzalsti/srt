@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRT Motors - Parametrização</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-title">SRT <span>SORTEIOS</span></div>
+      <div class="brand-subtitle">Gerenciar Sorteio Ativo</div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <a href="admin.html" style="color: var(--accent-green); text-decoration: none; font-weight: bold;">⬅ Voltar ao Painel Admin</a>
+    </div>
+
+    <div class="brand-subtitle" style="margin-bottom: 15px; font-weight: bold;">Dados do Sorteio</div>
+    <form id="configForm" style="margin-bottom: 20px;">
+      <div class="form-group">
+        <label for="sorteioTitulo">Título do Sorteio (Ex: Sorteio de 1 VIP)</label>
+        <input type="text" id="sorteioTitulo" required placeholder="Digite o título principal">
+      </div>
+      <div class="form-group">
+        <label for="sorteioDesc">Subtítulo / Descrição</label>
+        <input type="text" id="sorteioDesc" required placeholder="Ex: Sorteio Exclusivo de Veículo">
+      </div>
+      <div class="form-group">
+        <label for="sorteioValor">Valor de cada Cota (Numérico)</label>
+        <input type="number" id="sorteioValor" step="0.01" min="0.01" required placeholder="Ex: 3">
+      </div>
+      <div class="form-group">
+        <label for="sorteioMoeda">Nome da Moeda (Ex: KK, Reais, Coins)</label>
+        <input type="text" id="sorteioMoeda" required placeholder="Ex: KK">
+      </div>
+
+      <div class="brand-subtitle" style="margin: 25px 0 15px 0; font-weight: bold;">Integração Discord</div>
+      <div class="form-group">
+        <label for="discordWebhook">URL do Webhook do Discord</label>
+        <input type="text" id="discordWebhook" placeholder="https://discord.com/api/webhooks/...">
+      </div>
+
+      <button type="submit" class="btn-primary" style="background: var(--accent-green); color: #000; border: none; padding: 10px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px;">Cadastrar / Atualizar Sorteio</button>
+    </form>
+    <p id="statusMsg" style="margin-top: 10px; font-size: 14px; font-weight: bold; min-height: 20px;"></p>
+
+    <hr style="border: 1px solid var(--border-color); margin: 30px 0;">
+
+    <div class="brand-subtitle" style="margin-bottom: 15px; font-weight: bold; color: var(--primary-red);">Área de Risco</div>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">Atenção: Ao clicar no botão abaixo, todo o histórico local e do Supabase será apagado definitivamente, iniciando um sorteio do zero.</p>
+    
+    <button id="btnZerar" class="btn-primary" style="background: var(--primary-red); border: none;">Zerar Todas as Bases de Dados</button>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/config_page.js"></script>
+</body>
+</html>

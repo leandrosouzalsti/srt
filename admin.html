@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRT Motors - Painel Admin</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-title">SRT <span>ADMIN</span></div>
+      <div class="brand-subtitle">Gestão de Sorteios & Arrecadação</div>
+    </div>
+
+    <div style="margin-bottom: 20px; text-align: right;">
+      <a href="config.html" class="btn-primary" style="display: inline-block; padding: 8px 12px; background: var(--panel-bg); color: var(--accent-green); border: 1px solid var(--accent-green); text-decoration: none; font-weight: bold; border-radius: 4px;">⚙️ Parametrização do Sorteio</a>
+    </div>
+
+    <!-- Métricas em Tempo Real -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Cotas Vendidas</div>
+        <div class="metric-value" id="metricCotas">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total Arrecadado</div>
+        <div class="metric-value" id="metricTotal">R$ 0.00</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btnSortear">Liberar Sorteio</button>
+
+    <div class="winner-box" id="winnerBox">
+      <h2 style="font-family: 'Rajdhani'; color: var(--accent-green); font-size: 28px;">🎉 VENCEDOR DO SORTEIO</h2>
+      <div class="ticket-card">
+        <div class="ticket-label">Número Sorteado</div>
+        <div class="ticket-number" id="winNum">#0000</div>
+      </div>
+      
+      <div class="winner-details" id="winDetails"></div>
+      
+      <div style="margin-top: 15px;">
+        <a id="winComp" href="#" target="_blank" style="color: var(--primary-red); text-decoration: underline; font-size: 13px;">🔗 Visualizar Comprovante do Vencedor</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

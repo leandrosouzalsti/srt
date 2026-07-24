@@ -1,0 +1,11 @@
+{
+  "sorteio_ativo": {
+    "titulo": "SORTEIO DE UM HELICOPITERO VIP MODELO Buzzard 2",
+    "desc": "Sorteio de um Helicóptero VIP",
+    "valor": 2,
+    "moeda": "KK"
+  },
+  "admin_config": {
+    "DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1529193833252786278/LnUJmPBVseSMAaxSCyEvA_m-hdC6nFRyoEzphAz9XAVn4oOWYbSInNVkqFarOVqXFVfm"
+  }
+}

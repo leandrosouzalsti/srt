@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRT Motors - Sorteio de Veículo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Rajdhani:wght@600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="brand-header">
+      <div class="brand-title" id="displayTitulo">SRT <span>MOTORS</span></div>
+      <div class="brand-subtitle" id="displayDesc">Sorteio Exclusivo</div>
+    </div>
+
+    <form id="sorteioForm">
+      <div class="form-group">
+        <label for="nome">Nome no RP</label>
+        <input type="text" id="nome" required placeholder="Ex: Carlos Silva">
+      </div>
+
+      <div class="form-group">
+        <label for="idGame">ID no Jogo</label>
+        <input type="number" id="idGame" required placeholder="Ex: 1042">
+      </div>
+
+      <div class="form-group">
+        <label for="discordId">ID do Discord (Numérico ou Tag)</label>
+        <input type="text" id="discordId" required placeholder="Ex: 123456789012345678">
+      </div>
+
+      <div class="form-group">
+        <label for="valorPago" id="labelValorPago">Quantidade de KK (1 KK = 1 Cota)</label>
+        <input type="number" id="valorPago" step="0.01" min="0.01" required placeholder="Ex: 1">
+      </div>
+
+      <div class="form-group">
+        <label>Comprovante de Pagamento</label>
+        <div class="file-dropzone">
+          <input type="file" id="comprovante" accept="image/*" required onchange="updateFileName(this)">
+          <div class="file-label" id="fileText">📁 Arraste ou selecione o comprovante</div>
+          <div class="file-name" id="fileName"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" id="btnSubmit">Garantir Minha Cota</button>
+    </form>
+
+    <div class="success-box" id="resultBox">
+      <div class="success-icon">✓</div>
+      <h2 style="font-family: 'Rajdhani'; font-size: 28px;">INSCRIÇÃO CONFIRMADA!</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 5px;">Sua cota foi gravada no sistema e enviada
+        ao Discord.</p>
+
+      <div class="ticket-card">
+        <div class="ticket-label">Sua Primeira Cota</div>
+        <div class="ticket-number" id="numSorte">#0000</div>
+        <p id="cotasResumo" style="font-size: 12px; color: var(--text-muted); margin-top: 8px;"></p>
+      </div>
+
+      <p style="font-size: 12px; color: var(--text-muted);">Acompanhe o sorteio no Discord oficial da SRT Motors.</p>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
